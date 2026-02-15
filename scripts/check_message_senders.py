@@ -1,6 +1,6 @@
 from integrations.imessage import ChatDBReader
 
-target_chat_id = 'iMessage;-;+15550100522'
+target_chat_id = "iMessage;-;+15550100522"
 
 with ChatDBReader() as reader:
     messages = reader.get_messages(target_chat_id, limit=500)
