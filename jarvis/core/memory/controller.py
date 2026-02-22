@@ -9,8 +9,8 @@ import threading
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from contracts.memory import MemoryMode, MemoryState
-from core.memory.monitor import MemoryMonitor
+from jarvis.contracts.memory import MemoryMode, MemoryState
+from jarvis.core.memory.monitor import MemoryMonitor
 
 logger = logging.getLogger(__name__)
 

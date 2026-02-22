@@ -290,7 +290,7 @@ def generate_reply(
     last_message: str,
 ) -> tuple[str, float]:
     """Generate a reply with preprocessing and constraints."""
-    from contracts.models import GenerationRequest
+    from jarvis.contracts.models import GenerationRequest
     
     # Preprocess input
     clean_context, clean_last = preprocess_conversation(context, last_message)

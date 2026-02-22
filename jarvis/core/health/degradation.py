@@ -11,7 +11,7 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
-from contracts.health import DegradationPolicy, FeatureState
+from jarvis.contracts.health import DegradationPolicy, FeatureState
 
 from .circuit import CircuitBreaker, CircuitBreakerConfig, CircuitState
 

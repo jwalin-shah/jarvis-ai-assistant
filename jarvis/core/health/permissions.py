@@ -12,7 +12,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from contracts.health import Permission, PermissionStatus
+from jarvis.contracts.health import Permission, PermissionStatus
 
 logger = logging.getLogger(__name__)
 

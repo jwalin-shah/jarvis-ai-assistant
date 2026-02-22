@@ -6,7 +6,7 @@ All implementations should code against these contracts, not concrete implementa
 
 from __future__ import annotations
 
-from contracts.calendar import (
+from jarvis.contracts.calendar import (
     Calendar,
     CalendarEvent,
     CalendarReader,
@@ -15,12 +15,12 @@ from contracts.calendar import (
     DetectedEvent,
     EventDetector,
 )
-from contracts.hallucination import (
+from jarvis.contracts.hallucination import (
     HallucinationEvaluator,
     HHEMBenchmarkResult,
     HHEMResult,
 )
-from contracts.health import (
+from jarvis.contracts.health import (
     DegradationController,
     DegradationPolicy,
     FeatureState,
@@ -30,7 +30,7 @@ from contracts.health import (
     SchemaDetector,
     SchemaInfo,
 )
-from contracts.imessage import (
+from jarvis.contracts.imessage import (
     Attachment,
     AttachmentSummary,
     Conversation,
@@ -38,20 +38,20 @@ from contracts.imessage import (
     Reaction,
     iMessageReader,
 )
-from contracts.latency import (
+from jarvis.contracts.latency import (
     LatencyBenchmarker,
     LatencyBenchmarkResult,
     LatencyResult,
     Scenario,
 )
-from contracts.memory import (
+from jarvis.contracts.memory import (
     MemoryController,
     MemoryMode,
     MemoryProfile,
     MemoryProfiler,
     MemoryState,
 )
-from contracts.models import (
+from jarvis.contracts.models import (
     GenerationRequest,
     GenerationResponse,
     Generator,

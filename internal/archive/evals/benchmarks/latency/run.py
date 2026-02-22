@@ -17,7 +17,7 @@ from statistics import mean, stdev
 
 import numpy as np
 
-from contracts.latency import LatencyBenchmarkResult, LatencyResult
+from jarvis.contracts.latency import LatencyBenchmarkResult, LatencyResult
 from evals.benchmarks.latency.scenarios import (
     Scenario,
     get_scenario_by_type,

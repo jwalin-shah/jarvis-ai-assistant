@@ -167,7 +167,7 @@ def main() -> int:
     segmenter = get_segmenter()
     from datetime import datetime
 
-    from contracts.imessage import Message
+    from jarvis.contracts.imessage import Message
 
     results = []
 
