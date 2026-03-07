@@ -140,15 +140,15 @@ def main() -> int:
     args = parser.parse_args()
 
     if not args.baseline.exists():
-        print(f"[quality-gate] Baseline file missing: {args.baseline}")
+        print(f"[quality-gate] Baseline file missing: {args.baseline}")  # noqa: E501
         return 2
 
     if not args.candidate.exists():
         msg = f"[quality-gate] Candidate file missing: {args.candidate}"
         if args.allow_missing_candidate:
-            print(msg + " (allowed)")
+            print(msg + " (allowed)")  # noqa: E501
             return 0
-        print(msg)
+        print(msg)  # noqa: E501
         return 2
 
     baseline_payload = _load(args.baseline)
@@ -158,10 +158,10 @@ def main() -> int:
     candidate = _extract_metrics(candidate_payload)
 
     if not baseline:
-        print("[quality-gate] Baseline metrics are empty")
+        print("[quality-gate] Baseline metrics are empty")  # noqa: E501
         return 2
     if not candidate:
-        print("[quality-gate] Candidate metrics are empty")
+        print("[quality-gate] Candidate metrics are empty")  # noqa: E501
         return 2
 
     failed = 0
@@ -173,11 +173,11 @@ def main() -> int:
         if gate.mode == "min_absolute":
             if c is None:
                 skipped += 1
-                print(f"[quality-gate] SKIP {gate.key}: missing candidate metric for absolute gate")
+                print(f"[quality-gate] SKIP {gate.key}: missing candidate metric for absolute gate")  # noqa: E501
                 continue
             ok, detail = _check_gate(gate, 0.0, c)
             status = "PASS" if ok else "FAIL"
-            print(f"[quality-gate] {status} {gate.key}: candidate={c:.4f} | {detail}")
+            print(f"[quality-gate] {status} {gate.key}: candidate={c:.4f} | {detail}")  # noqa: E501
             if not ok:
                 failed += 1
             continue
@@ -185,33 +185,33 @@ def main() -> int:
         if b is None or c is None:
             if args.require_judge and gate.key == "judge_avg" and c is None:
                 failed += 1
-                print("[quality-gate] FAIL judge_avg: missing metric (required)")
+                print("[quality-gate] FAIL judge_avg: missing metric (required)")  # noqa: E501
                 continue
             skipped += 1
-            print(f"[quality-gate] SKIP {gate.key}: missing metric")
+            print(f"[quality-gate] SKIP {gate.key}: missing metric")  # noqa: E501
             continue
 
         ok, detail = _check_gate(gate, b, c)
         status = "PASS" if ok else "FAIL"
-        print(f"[quality-gate] {status} {gate.key}: baseline={b:.4f}, candidate={c:.4f} | {detail}")
+        print(f"[quality-gate] {status} {gate.key}: baseline={b:.4f}, candidate={c:.4f} | {detail}")  # noqa: E501
         if not ok:
             failed += 1
 
     if args.require_judge and "judge_avg" not in candidate:
         failed += 1
-        print("[quality-gate] FAIL judge_avg: missing metric (required)")
+        print("[quality-gate] FAIL judge_avg: missing metric (required)")  # noqa: E501
     elif args.judge_min_absolute is not None:
         judge_avg = candidate.get("judge_avg")
         if judge_avg is None:
             failed += 1
-            print(
+            print(  # noqa: E501
                 f"[quality-gate] FAIL judge_avg: missing metric for min absolute "
                 f"{args.judge_min_absolute:.2f}"
             )
         else:
             ok = judge_avg >= args.judge_min_absolute
             status = "PASS" if ok else "FAIL"
-            print(
+            print(  # noqa: E501
                 f"[quality-gate] {status} judge_avg_min_absolute: candidate={judge_avg:.4f} "
                 f"(min {args.judge_min_absolute:.4f})"
             )
@@ -219,10 +219,10 @@ def main() -> int:
                 failed += 1
 
     if failed:
-        print(f"[quality-gate] FAILED ({failed} regressions, {skipped} skipped)")
+        print(f"[quality-gate] FAILED ({failed} regressions, {skipped} skipped)")  # noqa: E501
         return 1
 
-    print(f"[quality-gate] PASSED (0 regressions, {skipped} skipped)")
+    print(f"[quality-gate] PASSED (0 regressions, {skipped} skipped)")  # noqa: E501
     return 0
 
 
